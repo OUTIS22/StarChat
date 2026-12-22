@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StarChat — Our Universe</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ავტორიზაცია -->
+  <div id="authGate" class="auth-gate">
+    <form id="loginForm" class="auth-card">
+      <h2>StarChat</h2>
+      <p class="auth-subtitle">შესვლა (L / N)</p>
+
+      <label for="loginEmail">ელფოსტა</label>
+      <input id="loginEmail" type="email" autocomplete="email" required>
+
+      <label for="loginPassword">პაროლი</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+      <button type="submit" id="loginSubmit">შესვლა</button>
+      <p id="loginError" class="auth-error" role="alert"></p>
+    </form>
+  </div>
+
+  <!-- აპლიკაცია -->
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">✦</div>
+      <div class="brand">
+        <h1>StarChat</h1>
+        <p>Our little universe</p>
+      </div>
+      <div class="moon">☾</div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="chatPanel">✦ ჩატი</button>
+      <button class="tab" data-tab="universePanel">🌌 ჩვენი სამყარო</button>
+    </nav>
+
+    <main>
+
+      <!-- ჩატი -->
+      <section id="chatPanel" class="panel active">
+        <div id="chat" class="chat">
+          <div class="welcome">
+            <div class="welcome-star">✦</div>
+            <div class="welcome-moon">☾</div>
+            <h2>მოგესალმები, მოგზაურო! ✨</h2>
+            <p>მე StarChat ვარ</p>
+            <p>ერთად აღმოვაჩინოთ ჩვენი პატარა სამყაროს საიდუმლოებები</p>
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="messageInput" type="text" placeholder="მომწერე რამე..." autocomplete="off" required>
+          <button type="submit" aria-label="გაგზავნა">➤</button>
+        </form>
+
+        <button id="newChat" class="secondary-button">↻ ახალი საუბარი</button>
+      </section>
+
+      <!-- ჩვენი სამყარო -->
+      <section id="universePanel" class="panel">
+
+        <div id="universeHome">
+          <div class="section-heading">
+            <h2>🌌 ჩვენი სამყარო</h2>
+            <p>ჩვენი ისტორიები, ფიქრები და მოგონებები.</p>
+          </div>
+
+          <input id="universeSearch" type="search" placeholder="🔍 მოძებნე ჩვენს სამყაროში..." autocomplete="off">
+
+          <div id="categoryGrid" class="category-grid">
+            <button class="category-card" data-category="media">
+              <span class="category-icon">🖼️</span>
+              <span class="category-name">მედია</span>
+              <span class="category-description">ფოტოები და ვიდეოები</span>
+            </button>
+            <button class="category-card" data-category="stories">
+              <span class="category-icon">📖</span>
+              <span class="category-name">ისტორიები</span>
+              <span class="category-description">ჩვენი ამბები</span>
+            </button>
+            <button class="category-card" data-category="music">
+              <span class="category-icon">🎵</span>
+              <span class="category-name">მუსიკა</span>
+              <span class="category-description">ჩვენი სიმღერები</span>
+            </button>
+            <button class="category-card" data-category="opinions">
+              <span class="category-icon">💭</span>
+              <span class="category-name">მოსაზრებები</span>
+              <span class="category-description">ფიქრები და იდეები</span>
+            </button>
+            <button class="category-card" data-category="letters">
+              <span class="category-icon">💌</span>
+              <span class="category-name">წერილები</span>
+              <span class="category-description">სიტყვები ერთმანეთისთვის</span>
+            </button>
+            <button class="category-card" data-category="works">
+              <span class="category-icon">✍️</span>
+              <span class="category-name">ნაწარმოებები</span>
+              <span class="category-description">ლექსები და მოთხრობები</span>
+            </button>
+            <button class="category-card" data-category="ideas">
+              <span class="category-icon">🌠</span>
+              <span class="category-name">იდეები</span>
+              <span class="category-description">ოცნებები და გეგმები</span>
+            </button>
+            <button class="category-card" data-category="dates">
+              <span class="category-icon">📅</span>
+              <span class="category-name">მნიშვნელოვანი თარიღები</span>
+            </button>
+            <button class="category-card" data-category="favorites">
+              <span class="category-icon">🔖</span>
+              <span class="category-name">რჩეულები</span>
+              <span class="category-description">ყველაზე ძვირფასი ჩანაწერები</span>
+            </button>
+            <button class="category-card" data-category="other">
+              <span class="category-icon">📚</span>
+              <span class="category-name">სხვა ჩანაწერები</span>
+              <span class="category-description">ყველაფერი დანარჩენი</span>
+            </button>
+          </div>
+
+          <div id="searchResults" class="knowledge-list"></div>
+        </div>
+
+        <!-- არჩეული კატეგორია -->
+        <div id="categoryPage" hidden>
+          <button id="backToUniverse" type="button" class="secondary-button">← ჩვენს სამყაროში დაბრუნება</button>
+
+          <div class="section-heading">
+            <h2 id="categoryPageTitle">📖 ისტორიები</h2>
+            <p id="categoryPageDescription">ჩვენი ისტორიები</p>
+          </div>
+
+          <button id="addEntryButton" type="button" class="save-button">＋ დაამატე ჩვენს სამყაროში</button>
+
+          <div class="saved-heading">
+            <h3>შენახული ჩანაწერები</h3>
+            <span id="categoryCount">0 ჩანაწერი</span>
+          </div>
+
+          <div id="categoryEntries" class="knowledge-list"></div>
+        </div>
+
+        <!-- ახალი ჩანაწერის ფორმა -->
+        <div id="entryFormPage" hidden>
+          <button id="backToCategory" type="button" class="secondary-button">← კატეგორიაში დაბრუნება</button>
+
+          <div class="section-heading">
+            <h2>✧ დაამატე ჩვენს სამყაროში</h2>
+            <p>შეინახე ის, რაც შენთვის მნიშვნელოვანია.</p>
+          </div>
+
+          <form id="entryForm" class="knowledge-form">
+            <label for="entryTitle">სათაური</label>
+            <input id="entryTitle" type="text" placeholder="დაარქვი სათაური..." required>
+
+            <label for="entryContent">აღწერა ან ტექსტი</label>
+            <textarea id="entryContent" rows="6" placeholder="ჩაწერე აქ..."></textarea>
+
+            <label>📁 ფაილი (ფოტო, ვიდეო, მუსიკა)</label>
+            <div class="file-picker">
+              <button type="button" id="pickMedia" class="file-button">🖼️ ფოტო / ვიდეო</button>
+              <button type="button" id="pickAudio" class="file-button">🎵 მუსიკა</button>
+            </div>
+            <input id="entryMedia" type="file" accept="image/*,video/*" hidden>
+            <input id="entryAudio" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac" hidden>
+            <p id="fileName" class="file-name"></p>
+
+            <label for="entryCategory">კატეგორია</label>
+            <select id="entryCategory" required>
+              <option value="media">🖼️ მედია</option>
+              <option value="stories">📖 ისტორიები</option>
+              <option value="music">🎵 მუსიკა</option>
+              <option value="opinions">💭 მოსაზრებები</option>
+              <option value="letters">💌 წერილები</option>
+              <option value="works">✍️ ნაწარმოებები</option>
+              <option value="ideas">🌠 იდეები</option>
+              <option value="dates">📅 მნიშვნელოვანი თარიღები</option>
+              <option value="favorites">🔖 რჩეულები</option>
+              <option value="other">📚 სხვა ჩანაწერები</option>
+            </select>
+
+            <label for="entryVisibility">ვისთვის იქნება ხელმისაწვდომი?</label>
+            <select id="entryVisibility" required>
+              <option value="shared">🌍 საერთო — ორივესთვის</option>
+              <option value="private">🔒 პირადი — მხოლოდ ჩემთვის</option>
+            </select>
+
+            <button type="submit" class="save-button">✧ შენახვა</button>
+          </form>
+
+          <p id="entryStatus" class="status" role="status"></p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>✧ ჩვენი პატარა სამყარო ✧</footer>
+
+  </div>
+
+  <!-- სრულეკრანიანი ნახვა -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" id="lbClose" class="lb-close">✕</button>
+    <div id="lbStage" class="lb-stage"></div>
+    <div id="lbControls" class="lb-controls">
+      <button type="button" id="lbOut">➖</button>
+      <button type="button" id="lbReset">100%</button>
+      <button type="button" id="lbIn">➕</button>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
